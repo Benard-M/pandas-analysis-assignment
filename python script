@@ -1,0 +1,80 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# -------------------------
+# Task 1: Load and Explore the Dataset
+# -------------------------
+
+# Load dataset (Iris dataset from seaborn repository)
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/iris.csv"
+df = pd.read_csv(url)
+
+# Display first 5 rows
+print("First 5 rows of the dataset:")
+print(df.head())
+
+# Check structure, data types, and missing values
+print("\nDataset Info:")
+print(df.info())
+
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Drop missing values (if any)
+df = df.dropna()
+
+# -------------------------
+# Task 2: Basic Data Analysis
+# -------------------------
+
+# Basic statistics
+print("\nBasic Statistics:")
+print(df.describe())
+
+# Grouping by species and calculating mean
+group_means = df.groupby("species").mean()
+print("\nMean values grouped by species:")
+print(group_means)
+
+# Identify patterns/interesting findings
+print("\nObservations:")
+print("- Setosa generally has smaller sepal and petal measurements compared to Versicolor and Virginica.")
+print("- Virginica has the largest petal length and width on average.")
+
+# -------------------------
+# Task 3: Data Visualization
+# -------------------------
+
+# 1. Line Chart - Petal length trend (first 30 samples)
+plt.figure(figsize=(8,5))
+plt.plot(df.index[:30], df["petal_length"][:30], marker='o')
+plt.title("Petal Length Trend (First 30 samples)")
+plt.xlabel("Sample Index")
+plt.ylabel("Petal Length")
+plt.show()
+
+# 2. Bar Chart - Average petal length per species
+plt.figure(figsize=(8,5))
+group_means["petal_length"].plot(kind='bar', color=['skyblue','orange','green'])
+plt.title("Average Petal Length by Species")
+plt.xlabel("Species")
+plt.ylabel("Average Petal Length")
+plt.show()
+
+# 3. Histogram - Distribution of sepal length
+plt.figure(figsize=(8,5))
+plt.hist(df["sepal_length"], bins=15, edgecolor='black')
+plt.title("Distribution of Sepal Length")
+plt.xlabel("Sepal Length")
+plt.ylabel("Frequency")
+plt.show()
+
+# 4. Scatter Plot - Sepal length vs. Petal length
+plt.figure(figsize=(8,5))
+for species, data in df.groupby("species"):
+    plt.scatter(data["sepal_length"], data["petal_length"], label=species)
+plt.title("Sepal Length vs. Petal Length")
+plt.xlabel("Sepal Length")
+plt.ylabel("Petal Length")
+plt.legend()
+plt.show()
